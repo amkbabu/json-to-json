@@ -1,0 +1,80 @@
+{
+  "context": {
+    "accountingCompanyCode": null,
+    "businessUnitId": null,
+    "businessUnitCode": null,
+    "currency": "USD",
+    "language": "en",
+    "sellingEntity": null,
+    "storeId": "",
+    "sourceAppName": "offer_preview_tool",
+    "originalSourceAppName": "offer_preview_tool",
+    "region": "AMER",
+    "country": "US",
+    "market": "USA_INT_Market",
+    "segment": "NGOV"
+  },
+  "items": [
+    {
+      "offerId": "83",
+      "scope": "ConfigurableOffer",
+      "configuredSelections": [
+        {
+          "requestType": "Full",
+          "id": "83",
+          "scope": "ConfigurableOffer",
+          "selectionGroups": [
+            {
+              "id": "KJ8139",
+              "selections": [
+                {
+                  "id": "HDH3FN",
+                  "selected": true,
+                  "dimensions": {
+                    "quantity": {
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "DF4D50",
+              "selections": [
+                {
+                  "id": "PKRDN5",
+                  "selected": true,
+                  "dimensions": {
+                    "quantity": {
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "alterations": []
+        }
+      ],
+      "quantity": 1,
+      "contract": null
+    }
+  ],
+  "salesRep": null,
+  "billTo": null,
+  "shipTo": null,
+  "soldTo": null,
+  "shipment": null,
+  "payment": null,
+  "metadata": {
+    "createdBy": {
+      "name": {
+        "first": "E940575",
+        "middle": null,
+        "last": null
+      },
+      "email": null
+    },
+    "profileID": null
+  }
+}

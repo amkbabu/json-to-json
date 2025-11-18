@@ -3,8 +3,8 @@
 
 param(
     [string]$BaseUrl = "https://localhost:5001",
-    [string]$InputFile = "TestData\sample-request-2.json",
-    [string]$OutputFile = "output-request-1.json"
+    [string]$InputFile = "TestData\sample-txcomit-response.json",
+    [string]$OutputFile = "output-headless-api-request.json"
 )
 
 Write-Host "=== Configuration API Test Script ===" -ForegroundColor Cyan

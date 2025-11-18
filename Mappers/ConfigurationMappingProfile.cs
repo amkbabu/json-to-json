@@ -1,6 +1,6 @@
 using AutoMapper;
-using ConfigurationApi.Models.Request1;
-using ConfigurationApi.Models.Request2;
+using ConfigurationApi.Models.HeadlessApiRequest;
+using ConfigurationApi.Models.TxComitResponse;
 
 namespace ConfigurationApi.Mappers;
 
@@ -8,8 +8,8 @@ public class ConfigurationMappingProfile : Profile
 {
     public ConfigurationMappingProfile()
     {
-        // Main mapping from Request2Root to Request1Root
-        CreateMap<Request2Root, Request1Root>()
+        // Main mapping from TxComitResponseRoot to HeadlessApiRequestRoot
+        CreateMap<TxComitResponseRoot, HeadlessApiRequestRoot>()
             .ForMember(dest => dest.Context, opt => opt.MapFrom(src => src.SnapshotRequest!.CommerceContext))
             .ForMember(dest => dest.Items, opt => opt.MapFrom(src => MapItems(src)))
             .ForMember(dest => dest.SalesRep, opt => opt.Ignore())
@@ -21,7 +21,7 @@ public class ConfigurationMappingProfile : Profile
             .ForMember(dest => dest.Metadata, opt => opt.MapFrom(src => MapMetadata(src)));
 
         // Map CommerceContext to Context
-        CreateMap<CommerceContext, Context>()
+        CreateMap<TxComitResponse.CommerceContext, HeadlessApiRequest.Context>()
             .ForMember(dest => dest.AccountingCompanyCode, opt => opt.Ignore())
             .ForMember(dest => dest.BusinessUnitId, opt => opt.Ignore())
             .ForMember(dest => dest.BusinessUnitCode, opt => opt.Ignore())
@@ -36,27 +36,27 @@ public class ConfigurationMappingProfile : Profile
             .ForMember(dest => dest.Market, opt => opt.MapFrom(src => src.Market))
             .ForMember(dest => dest.Segment, opt => opt.MapFrom(src => src.Segment));
 
-        // Map ConfiguredSelections to Request1 ConfiguredSelection
-        CreateMap<Request2.ConfiguredSelections, Request1.ConfiguredSelection>()
+        // Map ConfiguredSelections to HeadlessApiRequest ConfiguredSelection
+        CreateMap<TxComitResponse.ConfiguredSelections, HeadlessApiRequest.ConfiguredSelection>()
             .ForMember(dest => dest.RequestType, opt => opt.MapFrom(src => src.RequestType))
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
             .ForMember(dest => dest.Scope, opt => opt.MapFrom(src => src.Scope))
             .ForMember(dest => dest.SelectionGroups, opt => opt.MapFrom(src => src.SelectionGroups))
             .ForMember(dest => dest.Alterations, opt => opt.MapFrom(src => src.Alterations));
 
-        // Map SelectionGroup from Request2 to Request1
-        CreateMap<Request2.SelectionGroup, Request1.SelectionGroup>()
+        // Map SelectionGroup from TxComitResponse to HeadlessApiRequest
+        CreateMap<TxComitResponse.SelectionGroup, HeadlessApiRequest.SelectionGroup>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
             .ForMember(dest => dest.Selections, opt => opt.MapFrom(src => src.Selections));
 
-        // Map Selection from Request2 to Request1
-        CreateMap<Request2.Selection, Request1.Selection>()
+        // Map Selection from TxComitResponse to HeadlessApiRequest
+        CreateMap<TxComitResponse.Selection, HeadlessApiRequest.Selection>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
             .ForMember(dest => dest.Selected, opt => opt.MapFrom(src => src.Selected))
             .ForMember(dest => dest.Dimensions, opt => opt.Ignore());
     }
 
-    private List<Item> MapItems(Request2Root src)
+    private List<Item> MapItems(TxComitResponseRoot src)
     {
         var items = new List<Item>();
 
@@ -70,28 +70,28 @@ public class ConfigurationMappingProfile : Profile
                 ConfiguredSelections = new List<Request1.ConfiguredSelection>()
             };
 
-            var configuredSelection = new Request1.ConfiguredSelection
+            var configuredSelection = new HeadlessApiRequest.ConfiguredSelection
             {
                 RequestType = src.SnapshotRequest.ConfiguredSelections.RequestType,
                 Id = src.SnapshotRequest.ConfiguredSelections.Id,
                 Scope = src.SnapshotRequest.ConfiguredSelections.Scope,
                 SelectionGroups = src.SnapshotRequest.ConfiguredSelections.SelectionGroups?
-                    .Select(sg => new Request1.SelectionGroup
+                    .Select(sg => new HeadlessApiRequest.SelectionGroup
                     {
                         Id = sg.Id,
                         Selections = sg.Selections?
                             .Where(s => s.Selected)
-                            .Select(s => new Request1.Selection
+                            .Select(s => new HeadlessApiRequest.Selection
                             {
                                 Id = s.Id,
                                 Selected = s.Selected,
-                                Dimensions = new Request1.Dimensions
+                                Dimensions = new HeadlessApiRequest.Dimensions
                                 {
-                                    Quantity = new Request1.QuantityDimension { Value = 1 }
+                                    Quantity = new HeadlessApiRequest.QuantityDimension { Value = 1 }
                                 }
                             }).ToList()
                     }).ToList(),
-                Alterations = new List<Request1.Alteration>()
+                Alterations = new List<HeadlessApiRequest.Alteration>()
             };
 
             item.ConfiguredSelections.Add(configuredSelection);
@@ -101,16 +101,16 @@ public class ConfigurationMappingProfile : Profile
         return items;
     }
 
-    private Request1.Metadata? MapMetadata(Request2Root src)
+    private HeadlessApiRequest.Metadata? MapMetadata(TxComitResponseRoot src)
     {
         if (src.ConfiguredItem?.Authoring == null)
             return null;
 
-        return new Request1.Metadata
+        return new HeadlessApiRequest.Metadata
         {
-            CreatedBy = new Request1.CreatedBy
+            CreatedBy = new HeadlessApiRequest.CreatedBy
             {
-                Name = new Request1.Name
+                Name = new HeadlessApiRequest.Name
                 {
                     First = src.ConfiguredItem.Authoring.CreatedBy,
                     Middle = null,

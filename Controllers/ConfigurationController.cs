@@ -1,6 +1,6 @@
 using AutoMapper;
-using ConfigurationApi.Models.Request1;
-using ConfigurationApi.Models.Request2;
+using ConfigurationApi.Models.HeadlessApiRequest;
+using ConfigurationApi.Models.TxComitResponse;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ConfigurationApi.Controllers;
@@ -19,30 +19,30 @@ public class ConfigurationController : ControllerBase
     }
 
     /// <summary>
-    /// Converts Request-2 format to Request-1 format
+    /// Converts TxComitResponse format to HeadlessApiRequest format
     /// </summary>
-    /// <param name="request2">The Request-2 JSON payload</param>
-    /// <returns>Transformed Request-1 JSON</returns>
+    /// <param name="txComitResponse">The TxComitResponse JSON payload</param>
+    /// <returns>Transformed HeadlessApiRequest JSON</returns>
     [HttpPost("transform")]
-    [ProducesResponseType(typeof(Request1Root), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(HeadlessApiRequestRoot), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public IActionResult TransformConfiguration([FromBody] Request2Root request2)
+    public IActionResult TransformConfiguration([FromBody] TxComitResponseRoot txComitResponse)
     {
         try
         {
-            if (request2 == null)
+            if (txComitResponse == null)
             {
                 return BadRequest("Request body cannot be null");
             }
 
-            _logger.LogInformation("Starting transformation from Request-2 to Request-1");
+            _logger.LogInformation("Starting transformation from TxComitResponse to HeadlessApiRequest");
 
-            // Map Request2 to Request1
-            var request1 = _mapper.Map<Request1Root>(request2);
+            // Map TxComitResponse to HeadlessApiRequest
+            var headlessApiRequest = _mapper.Map<HeadlessApiRequestRoot>(txComitResponse);
 
             _logger.LogInformation("Transformation completed successfully");
 
-            return Ok(request1);
+            return Ok(headlessApiRequest);
         }
         catch (Exception ex)
         {
