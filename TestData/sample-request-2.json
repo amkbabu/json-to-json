@@ -1,0 +1,87 @@
+{
+  "snapshotRequest": {
+    "commerceContext": {
+      "market": "USA_INT_Market",
+      "segment": "NGOV",
+      "store": "",
+      "storeId": "",
+      "region": "AMER",
+      "language": "en",
+      "currency": "USD",
+      "sourceApplicationName": "offer_preview_tool",
+      "customerSet": "",
+      "country": "US"
+    },
+    "configuredSelections": {
+      "requestType": "Full",
+      "customization": {
+        "includeUnselectedRecommendations": false
+      },
+      "id": "83",
+      "instanceId": "151c597d-af1c-38bb-ddbf-0afaf9c49242",
+      "scope": "ConfigurableOffer",
+      "selectionGroups": [
+        {
+          "id": "KJ8139",
+          "selections": [
+            {
+              "id": "HDH3FN",
+              "selected": true,
+              "variableSelections": {},
+              "requestContext": {}
+            }
+          ]
+        },
+        {
+          "id": "DF4D50",
+          "selections": [
+            {
+              "id": "PKRDN5",
+              "selected": true,
+              "variableSelections": {},
+              "requestContext": {}
+            }
+          ]
+        }
+      ],
+      "alterations": []
+    }
+  },
+  "configuredItem": {
+    "authoring": {
+      "authoringSource": "CPQ",
+      "createdDate": "2025-07-17T16:16:39Z",
+      "createdBy": "E940575"
+    },
+    "id": "83",
+    "name": "Dell Pro Tower Desktop",
+    "itemType": {
+      "configurable": true,
+      "scope": "ConfigurableOffer",
+      "fixedHardware": false,
+      "standardConfig": false,
+      "classifications": {
+        "productClassification": "CSG",
+        "itemClass": "DellModel",
+        "modelType": "Hardware",
+        "taaCompliant": "false",
+        "gsaCompliant": "false"
+      }
+    },
+    "aliases": {
+      "model": "Y3R3D2",
+      "primary": "Y3R3D2"
+    },
+    "instanceId": "151c597d-af1c-38bb-ddbf-0afaf9c49242",
+    "properties": [
+      {
+        "key": "modelId",
+        "value": "QCT1250"
+      }
+    ],
+    "authoringSource": "CPQ",
+    "status": "Active",
+    "edition": "Primary",
+    "goLiveDate": "2025-11-14T23:47:59Z"
+  }
+}
